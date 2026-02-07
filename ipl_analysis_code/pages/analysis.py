@@ -5,11 +5,14 @@ import plotly.graph_objects as go
 import numpy as np
 import os
 import base64
+from pathlib import Path
 
 # Set Page Config
 
 from preprocessor import IPLPreprocessor
 from helper import get_match_list_formatted, generate_batting_card, generate_bowling_card, calculate_phase_stats , get_total_centuries
+
+BASE_DIR = Path(__file__).resolve().parents[1]
 
 # ==========================================
 # 0. HELPER FUNCTIONS
@@ -92,10 +95,12 @@ matches, deliveries = prep.preprocess_all()
 if matches is not None and deliveries is not None:
 
     # --- Sidebar Logic ---
-    if os.path.exists("tataipl.jpg"):
-        st.sidebar.image("tataipl.jpg", use_container_width=True)
-    elif os.path.exists(os.path.join("images", "tataipl.jpg")):
-        st.sidebar.image(os.path.join("images", "tataipl.jpg"), use_container_width=True)
+    tataipl_path = BASE_DIR / "tataipl.jpg"
+    tataipl_images_path = BASE_DIR / "images" / "tataipl.jpg"
+    if tataipl_path.exists():
+        st.sidebar.image(str(tataipl_path), use_container_width=True)
+    elif tataipl_images_path.exists():
+        st.sidebar.image(str(tataipl_images_path), use_container_width=True)
 
     st.sidebar.title("Navigation")
     OPTIONS = ["Match Scorecard", "Player Analysis", "Team Analysis"]
@@ -294,13 +299,13 @@ if matches is not None and deliveries is not None:
             # --- VIDEO BACKGROUND LOGIC ---
             # Using partial matching ("Royal Challengers") to catch variations like "RCB" or "Royal Challengers Bangalore"
             if selected_team and "Royal Challengers" in selected_team:
-                video_file = "rcb.mp4"
-                video_full_path = os.path.join("videos", "rcb.mp4")
+                video_file = BASE_DIR / "rcb.mp4"
+                video_full_path = BASE_DIR / "videos" / "rcb.mp4"
                 
-                if os.path.exists(video_file):
-                    add_video_background(video_file)
-                elif os.path.exists(video_full_path):
-                    add_video_background(video_full_path)
+                if video_file.exists():
+                    add_video_background(str(video_file))
+                elif video_full_path.exists():
+                    add_video_background(str(video_full_path))
             
             if selected_team:
                 st.divider()

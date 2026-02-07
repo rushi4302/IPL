@@ -2,6 +2,9 @@ import streamlit as st
 import pickle
 import pandas as pd
 import plotly.graph_objects as go
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parents[1]
 
 # Custom CSS for Premium Look
 st.markdown("""
@@ -23,9 +26,12 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Load the saved assets
-pipe = pickle.load(open('pipe.pkl', 'rb'))
-teams = pickle.load(open('teams.pkl', 'rb'))
-cities = pickle.load(open('cities.pkl', 'rb'))
+with (BASE_DIR / "pipe.pkl").open("rb") as f:
+    pipe = pickle.load(f)
+with (BASE_DIR / "teams.pkl").open("rb") as f:
+    teams = pickle.load(f)
+with (BASE_DIR / "cities.pkl").open("rb") as f:
+    cities = pickle.load(f)
 
 st.title('🎯 IPL Win Probability Predictor')
 st.markdown("---")

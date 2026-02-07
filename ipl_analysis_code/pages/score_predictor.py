@@ -1,9 +1,13 @@
 import streamlit as st
 import pickle
 import pandas as pd
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parents[1]
 
 # Load the saved model
-pipe = pickle.load(open('pipe_score.pkl', 'rb'))
+with (BASE_DIR / "pipe_score.pkl").open("rb") as f:
+    pipe = pickle.load(f)
 
 st.title('IPL Final Score Predictor 🏏')
 

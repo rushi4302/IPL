@@ -1,4 +1,8 @@
 __pycache__/
 ipl_env/
 *.pkl
+!ipl_analysis_code/pipe.pkl
+!ipl_analysis_code/pipe_score.pkl
+!ipl_analysis_code/teams.pkl
+!ipl_analysis_code/cities.pkl
 .ipynb_checkpoints/

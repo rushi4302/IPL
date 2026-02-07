@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-import os
+from pathlib import Path
 
 class IPLPreprocessor:
     def __init__(self):
@@ -13,13 +13,13 @@ class IPLPreprocessor:
             'Pune Warriors': 'Rising Pune Supergiants',
             'Gujarat Lions': 'Gujarat Titans'
         }
-        self.base_dir = os.getcwd()
+        self.base_dir = Path(__file__).resolve().parent
 
     @st.cache_data
     def load_data(_self):
         try:
-            matches = pd.read_csv("matches.csv", low_memory=False)
-            deliveries = pd.read_csv("deliveries.csv", low_memory=False)
+            matches = pd.read_csv(_self.base_dir / "matches.csv", low_memory=False)
+            deliveries = pd.read_csv(_self.base_dir / "deliveries.csv", low_memory=False)
         except FileNotFoundError:
             st.error("matches.csv or deliveries.csv not found")
             st.stop()
