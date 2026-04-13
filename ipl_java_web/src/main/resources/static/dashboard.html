@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPL Analytics Pro Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-photo" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand-wrap">
+      <img src="assets/ipl-bg.jpg" alt="IPL" class="brand-logo" />
+      <div>
+        <p class="brand-kicker">Enterprise Cricket Intelligence</p>
+        <h1>IPL Analytics Pro</h1>
+      </div>
+    </div>
+    <p class="hero-copy">A premium decision platform for match modeling, player intelligence, and team-level insights.</p>
+    <div class="session-bar">
+      <span id="logged-in-user" class="user-pill">Signed in</span>
+      <button id="logout-btn" class="danger-btn" type="button">Logout</button>
+    </div>
+    <div id="dashboard-metrics" class="hero-metrics"></div>
+  </header>
+
+  <nav class="top-nav">
+    <button class="nav-btn active" data-target="home">Company Overview</button>
+    <button class="nav-btn" data-target="win-predictor">Win Probability Lab</button>
+    <button class="nav-btn" data-target="score-predictor">Score Forecast Engine</button>
+    <button class="nav-btn" data-target="analysis">Analytics Command Center</button>
+  </nav>
+
+  <main>
+    <section id="home" class="page-section active">
+      <div class="card">
+        <div class="section-head">
+          <h2>League Intelligence Dashboard</h2>
+          <p>Executive-level performance view across seasons, trophies, and all-time match wins.</p>
+        </div>
+
+        <div class="grid two-cols">
+          <article class="panel">
+            <h3>Trophy Distribution</h3>
+            <canvas id="trophy-chart"></canvas>
+            <div id="trophy-list" class="rank-list"></div>
+          </article>
+          <article class="panel">
+            <h3>Total Wins by Team</h3>
+            <canvas id="wins-chart"></canvas>
+            <div id="wins-list" class="rank-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="win-predictor" class="page-section">
+      <div class="card">
+        <div class="section-head">
+          <h2>Win Probability Lab</h2>
+          <p>Live chase-state probability modeling with contextual run-rate and wicket pressure tracking.</p>
+        </div>
+
+        <form id="win-form" class="form-grid">
+          <label>Batting Team<select id="win-batting-team" required></select></label>
+          <label>Bowling Team<select id="win-bowling-team" required></select></label>
+          <label>Venue City<select id="win-city" required></select></label>
+          <label>Target<input type="number" id="win-target" min="1" value="180" required></label>
+          <label>Current Score<input type="number" id="win-score" min="0" value="100" required></label>
+          <label>Overs Completed<input type="number" id="win-overs" min="0" max="20" step="0.1" value="10" required></label>
+          <label>Wickets Out<input type="number" id="win-wickets" min="0" max="10" value="3" required></label>
+          <button type="submit">Run Win Model</button>
+        </form>
+
+        <div class="grid two-cols split-results">
+          <article class="panel">
+            <h3>Probability Split</h3>
+            <canvas id="win-prob-chart"></canvas>
+          </article>
+          <article class="panel">
+            <h3>Live Match Metrics</h3>
+            <div id="win-result" class="result-box hidden"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="score-predictor" class="page-section">
+      <div class="card">
+        <div class="section-head">
+          <h2>Score Forecast Engine</h2>
+          <p>First-innings projection engine with expected range, current momentum and match context.</p>
+        </div>
+
+        <form id="score-form" class="form-grid">
+          <label>Batting Team<select id="score-batting-team" required></select></label>
+          <label>Bowling Team<select id="score-bowling-team" required></select></label>
+          <label>Venue City<select id="score-city" required></select></label>
+          <label>Current Score<input type="number" id="score-current" min="0" value="80" required></label>
+          <label>Overs Completed<input type="number" id="score-overs" min="5" max="19.9" step="0.1" value="10" required></label>
+          <label>Wickets Out<input type="number" id="score-wickets" min="0" max="9" value="2" required></label>
+          <button type="submit">Run Score Model</button>
+        </form>
+
+        <div class="grid two-cols split-results">
+          <article class="panel">
+            <h3>Projected Outcome</h3>
+            <canvas id="score-proj-chart"></canvas>
+          </article>
+          <article class="panel">
+            <h3>Prediction Summary</h3>
+            <div id="score-result" class="result-box hidden"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="analysis" class="page-section">
+      <div class="card">
+        <div class="section-head">
+          <h2>Analytics Command Center</h2>
+          <p>Deep analysis across matches, player behavior, dismissal profile, and team performance.</p>
+        </div>
+
+        <div class="analysis-switch">
+          <button class="mini-btn active" data-analysis="match">Match Scorecard</button>
+          <button class="mini-btn" data-analysis="player">Player Analysis</button>
+          <button class="mini-btn" data-analysis="team">Team Analysis</button>
+        </div>
+
+        <div id="analysis-match" class="analysis-pane active">
+          <div class="inline-controls">
+            <select id="match-select"></select>
+            <button id="load-match" class="secondary" type="button">Load Match Report</button>
+          </div>
+          <div id="match-result" class="result-box hidden"></div>
+        </div>
+
+        <div id="analysis-player" class="analysis-pane">
+          <div class="inline-controls">
+            <select id="player-select"></select>
+            <button id="load-player" class="secondary" type="button">Load Player Intelligence</button>
+          </div>
+          <div class="grid two-cols">
+            <article class="panel"><h3>Phase Impact</h3><canvas id="player-phase-chart"></canvas></article>
+            <article class="panel"><h3>Dismissal Pattern</h3><canvas id="player-dismissal-chart"></canvas></article>
+          </div>
+          <article class="panel"><h3>Top Opponents</h3><canvas id="player-opp-chart"></canvas></article>
+          <div id="player-result" class="result-box hidden"></div>
+        </div>
+
+        <div id="analysis-team" class="analysis-pane">
+          <div class="inline-controls">
+            <select id="team-select"></select>
+            <button id="load-team" class="secondary" type="button">Load Team Profile</button>
+          </div>
+
+          <article id="team-all-players-banner" class="panel all-players-banner hidden">
+            <h3>IPL All-Team Players Group Photo</h3>
+            <img src="/assets/team-stars/ipl-all-team-captains-2025.png" alt="IPL all team captains group photo" loading="lazy">
+            <p class="all-players-caption">Group photo of IPL team captains. Shown when you load a team profile.</p>
+          </article>
+
+          <div class="split-results">
+            <article class="panel">
+              <h3>Team Performance Snapshot</h3>
+              <div id="team-result" class="result-box hidden"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/app.js?v=20260330-team-group-photo"></script>
+</body>
+</html>

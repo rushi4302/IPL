@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/ipl_app
+    username: root
+    password: 1234
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+ipl:
+  data:
+    matches-path: ../ipl_analysis_code/matches.csv
+    deliveries-path: ../ipl_analysis_code/deliveries.csv
+    matches-2025-path: ../ipl_analysis_code/matches2025.csv
+    deliveries-2025-path: ../ipl_analysis_code/deliveries2025.csv

@@ -6,3 +6,5 @@ ipl_env/
 !ipl_analysis_code/teams.pkl
 !ipl_analysis_code/cities.pkl
 .ipynb_checkpoints/
+ipl_java_web/target/
+*.class

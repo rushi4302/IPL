@@ -1,0 +1,17 @@
+Player photo sources (downloaded from Wikipedia page og:image):
+
+- https://en.wikipedia.org/wiki/MS_Dhoni
+- https://en.wikipedia.org/wiki/Rohit_Sharma
+- https://en.wikipedia.org/wiki/Virat_Kohli
+- https://en.wikipedia.org/wiki/Pat_Cummins
+- https://en.wikipedia.org/wiki/Shubman_Gill
+- https://en.wikipedia.org/wiki/Sanju_Samson
+- https://en.wikipedia.org/wiki/Andre_Russell
+- https://en.wikipedia.org/wiki/Shreyas_Iyer
+- https://en.wikipedia.org/wiki/Rishabh_Pant
+- https://en.wikipedia.org/wiki/Axar_Patel
+
+All-team group photo:
+
+- https://wallpapers.ipl.com/photo/2322/ipl-team-captains
+- File used: ipl-all-team-captains-2025.png
